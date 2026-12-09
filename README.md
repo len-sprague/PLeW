@@ -163,3 +163,4 @@ CSVs saved by Excel are often not UTF-8. The script detects this, saves the file
 | "cannot find path" | Check that the path in the `cd` command matches your project folder. |
 | Page won't load | Make sure the PowerShell window with `hugo server` is still open. |
 | Port 1313 in use | Run `hugo server --port 1314` and use http://localhost:1314/ instead. |
+| Example page: “Could not load dataset” / HTTP 404 | The page’s `dataset_url` in `content/examples/*.md` must match a real file under `static/`. Example **21** expects `static/data/21.csv` (and similarly `22.csv`–`29.csv` for other submission demos). Add the CSV (and any media under `static/<name>/`), commit, and redeploy. |

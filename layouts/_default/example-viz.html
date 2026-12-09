@@ -7874,7 +7874,12 @@
         // ============================================================
         fetch(DATASET_URL)
             .then(r => {
-                if (!r.ok) throw new Error('Dataset load failed: ' + r.status);
+                if (!r.ok) {
+                    const hint = r.status === 404
+                        ? ` The file may be missing from the repo (expected under static/${DATASET_URL.replace(/^\//, '')}).`
+                        : '';
+                    throw new Error(`HTTP ${r.status}${hint}`);
+                }
                 return r.text();
             })
             .then(text => {
@@ -7882,11 +7887,11 @@
                 if (CONFIG_URL) loadPreCalibratedConfig(CONFIG_URL);
             })
             .catch(err => {
-                console.error(err);
+                console.error('Dataset load failed:', DATASET_URL, err);
                 const errDiv = document.createElement('div');
-                errDiv.style.cssText = 'color:#ff6b6b;padding:8px;background:#2d1a1a;border-radius:4px;margin-bottom:8px;font-size:13px;';
-                errDiv.textContent = 'Failed to load dataset. Check console for details.';
-                document.querySelector('.sidebar-content').prepend(errDiv);
+                errDiv.style.cssText = 'color:#ff6b6b;padding:10px 12px;background:#2d1a1a;border:1px solid #5a3030;border-radius:6px;margin-bottom:8px;font-size:12px;line-height:1.45;';
+                errDiv.innerHTML = `<strong>Could not load dataset</strong><br><code style="font-size:11px;word-break:break-all;">${escapeHtml(DATASET_URL)}</code><br><span style="color:#e8a0a0;">${escapeHtml(err.message || String(err))}</span>`;
+                document.querySelector('.sidebar-content')?.prepend(errDiv);
             });
     </script>
 </body>
