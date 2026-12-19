@@ -1943,6 +1943,51 @@
             flex-wrap: wrap;
         }
 
+        /* --- FEATURE: viz-presets (start) --- */
+        .viz-preset-bar {
+            display: none;
+            align-items: center;
+            gap: 12px;
+            margin-right: auto;
+            flex-wrap: wrap;
+        }
+
+        .viz-preset-label {
+            font-size: 0.8rem;
+            color: #8899a6;
+            font-weight: 500;
+            white-space: nowrap;
+        }
+
+        .viz-preset-choices {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .viz-preset-btn {
+            padding: 6px 12px;
+            border-radius: 999px;
+            border: 1px solid #2d3640;
+            background: #232a33;
+            color: #c8d0d8;
+            font-size: 0.78rem;
+            cursor: pointer;
+            transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
+        }
+
+        .viz-preset-btn:hover {
+            border-color: #4ecdc4;
+            color: #e8e8e8;
+        }
+
+        .viz-preset-btn.active {
+            border-color: #4ecdc4;
+            background: rgba(78, 205, 196, 0.15);
+            color: #4ecdc4;
+        }
+        /* --- FEATURE: viz-presets (end) --- */
+
         .encoding-legend-toggle {
             display: inline-flex;
             align-items: center;
@@ -2888,6 +2933,10 @@
 
             <!-- --- FEATURE: grid-toolbar (start) --- -->
             <div class="viz-toolbar" id="vizToolbar">
+                <div class="viz-preset-bar" id="vizPresetBar">
+                    <span class="viz-preset-label">Views:</span>
+                    <div class="viz-preset-choices" id="vizPresetChoices"></div>
+                </div>
                 <label class="encoding-legend-toggle" title="Hide rows without a note in desc::comment (tag filters to the right apply when tags are defined)">
                     <input type="checkbox" id="commentsOnlyToggle" onchange="toggleCommentsOnly()">
                     Show only rows with comments
@@ -3020,6 +3069,8 @@
         // CONFIGURATION
         // ============================================================
         const SITE_BASE = '{{ "/" | relURL }}';
+        const CONFIG_URL = null;
+        const PAGE_VIZ_PRESETS = [];
 
         const COLORS = [
             '#4ecdc4', '#ff6b6b', '#ffd93d', '#6bcb77', '#4d96ff',
@@ -3814,6 +3865,93 @@
                 el.style.display = 'none';
             }, 5000);
         }
+
+        // --- FEATURE: viz-presets (start) ---
+        let pageVizPresets = [];
+        let activeVizPresetLabel = null;
+
+        async function tryFetchVizConfig(url) {
+            try {
+                const response = await fetch(url);
+                if (!response.ok) return null;
+                const config = await response.json();
+                return config && config.kind === VIZ_CONFIG_KIND ? config : null;
+            } catch (_) {
+                return null;
+            }
+        }
+
+        async function loadPageVizPresets() {
+            pageVizPresets = [];
+            for (const preset of PAGE_VIZ_PRESETS) {
+                const config = await tryFetchVizConfig(preset.url);
+                if (!config) continue;
+                pageVizPresets.push({
+                    label: preset.label,
+                    config,
+                    default: !!preset.default
+                });
+            }
+        }
+
+        function applyDefaultLayout() {
+            activeVizPresetLabel = null;
+            if (CONFIG_URL) {
+                return;
+            }
+            dimensionValueFilters = {};
+            userDimensionOrder = allDimensions.map(d => d.name);
+            enabledDimensions = new Set(userDimensionOrder);
+            autoAssignEncodingsFromOrder();
+            renderDimensionList();
+            updateVisualization();
+            renderVizPresetBar();
+        }
+
+        function renderVizPresetBar() {
+            const bar = document.getElementById('vizPresetBar');
+            const choices = document.getElementById('vizPresetChoices');
+            if (!bar || !choices) return;
+
+            choices.innerHTML = '';
+            if (!pageVizPresets.length) {
+                bar.style.display = 'none';
+                return;
+            }
+
+            const defaultBtn = document.createElement('button');
+            defaultBtn.type = 'button';
+            defaultBtn.className = 'viz-preset-btn' + (!activeVizPresetLabel ? ' active' : '');
+            defaultBtn.textContent = 'Default';
+            defaultBtn.onclick = () => applyDefaultLayout();
+            choices.appendChild(defaultBtn);
+
+            pageVizPresets.forEach(item => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'viz-preset-btn' + (item.label === activeVizPresetLabel ? ' active' : '');
+                btn.textContent = item.label;
+                btn.onclick = () => applyVizPreset(item.label, { silent: true });
+                choices.appendChild(btn);
+            });
+            bar.style.display = 'flex';
+        }
+
+        function applyVizPreset(label, options = {}) {
+            const preset = pageVizPresets.find(item => item.label === label);
+            if (!preset) return false;
+            const applied = applyVisualizationConfig(preset.config, options);
+            if (applied) {
+                activeVizPresetLabel = preset.label;
+                renderVizPresetBar();
+            }
+            return applied;
+        }
+
+        function finalizeVizPresetLoad() {
+            renderVizPresetBar();
+        }
+        // --- FEATURE: viz-presets (end) ---
         // --- FEATURE: viz-config-io (end) ---
         
         function shouldExcludeFromTooltip(key) {
@@ -8086,6 +8224,8 @@
                     mediaBtn.style.display = 'none';
                 }
             }
+
+            loadPageVizPresets().then(() => finalizeVizPresetLoad());
         }
         
         // ============================================================
