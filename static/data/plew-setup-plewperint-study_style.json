@@ -1,0 +1,233 @@
+{
+  "version": 5,
+  "kind": "plew-visualization-config",
+  "exportedAt": "2026-12-18T13:59:22.325Z",
+  "dataset": {
+    "id": "plewperint-study.csv",
+    "label": "plewperint-study.csv"
+  },
+  "dimensions": {
+    "order": [
+      "participant",
+      "stimulus",
+      "chosen",
+      "square",
+      "page",
+      "group",
+      "map",
+      "style",
+      "set",
+      "correct",
+      "first_choice"
+    ],
+    "enabled": [
+      "correct",
+      "stimulus",
+      "style"
+    ],
+    "encodings": {
+      "participant": "",
+      "stimulus": "grid-x",
+      "chosen": "",
+      "square": "",
+      "page": "",
+      "group": "shape",
+      "map": "",
+      "correct": "color",
+      "style": "panel-y"
+    }
+  },
+  "valueFilters": {},
+  "valueOrder": {
+    "dim::participant": [
+      "par01",
+      "par02",
+      "par03",
+      "par04",
+      "par05",
+      "par06",
+      "par07",
+      "par08",
+      "par09",
+      "par10",
+      "par11",
+      "par12",
+      "par13",
+      "par14",
+      "par15",
+      "par16",
+      "par17",
+      "par18",
+      "par19",
+      "par20",
+      "par21",
+      "par22",
+      "par23",
+      "par24",
+      "par25",
+      "par26",
+      "par27",
+      "par28",
+      "par29",
+      "par30",
+      "par31",
+      "par32"
+    ],
+    "dim::stimulus": [
+      "Du5",
+      "Ta1",
+      "Ta2",
+      "Ta4",
+      "Ta5",
+      "Ta6",
+      "Ta7",
+      "Ta8",
+      "Tb3",
+      "Tb4",
+      "Tb5",
+      "Tb6",
+      "Tb7",
+      "Tb8",
+      "Tb9"
+    ],
+    "dim::chosen": [
+      "Du5",
+      "Ta1",
+      "Ta2",
+      "Ta4",
+      "Ta5",
+      "Ta6",
+      "Ta7",
+      "Ta8",
+      "Tb3",
+      "Tb4",
+      "Tb5",
+      "Tb6",
+      "Tb7",
+      "Tb8",
+      "Tb9"
+    ],
+    "dim::square": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E",
+      "F",
+      "G",
+      "H"
+    ],
+    "dim::page": [
+      "g1-map1",
+      "g1-map2",
+      "g2-map1",
+      "g2-map2"
+    ],
+    "dim::group": [
+      "1",
+      "2"
+    ],
+    "dim::map": [
+      "1",
+      "2"
+    ],
+    "dim::style": [
+      "new-wave",
+      "old-school"
+    ],
+    "dim::set": [
+      "A",
+      "B"
+    ],
+    "dim::correct": [
+      "no",
+      "yes"
+    ],
+    "dim::first_choice": [
+      "no",
+      "yes"
+    ]
+  },
+  "styling": {
+    "customColors": {},
+    "customShapes": {}
+  },
+  "display": {
+    "showItemCounts": false,
+    "showDimensionNames": false,
+    "clusterPoints": true,
+    "uniformGridSizes": false,
+    "outerPanelRowHeight": "200",
+    "unifyInnerPanel": false,
+    "innerPanelRowHeight": "56",
+    "labelSize": "0.7",
+    "labelColor": "#888888",
+    "countSize": "0.6",
+    "countColor": "#555555"
+  },
+  "dummySettings": {
+    "visible": false,
+    "color": "#555555",
+    "opacity": 0,
+    "shape": "diamond"
+  },
+  "columns": {
+    "visibility": {
+      "ID": true,
+      "dim::participant": true,
+      "dim::page": true,
+      "dim::group": true,
+      "dim::map": true,
+      "dim::style": true,
+      "dim::set": true,
+      "dim::square": true,
+      "dim::stimulus": true,
+      "dim::chosen": true,
+      "dim::correct": true,
+      "dim::first_choice": true,
+      "med::recording": true,
+      "med::chosen_figure": true,
+      "med::correct_figure": true,
+      "desc::figure_path": true,
+      "desc::plays": true,
+      "desc::moves": true,
+      "desc::recategorizations": true,
+      "desc::seconds_to_first_play": true,
+      "desc::seconds_to_first_move": true,
+      "desc::played_before_first_move": true,
+      "desc::shares_figure_with": true,
+      "desc::comment": true
+    },
+    "recordOrder": [
+      "dim::chosen",
+      "dim::correct",
+      "dim::first_choice",
+      "dim::group",
+      "dim::map",
+      "dim::page",
+      "dim::participant",
+      "dim::set",
+      "dim::square",
+      "dim::stimulus",
+      "dim::style",
+      "desc::comment",
+      "desc::figure_path",
+      "desc::moves",
+      "desc::played_before_first_move",
+      "desc::plays",
+      "desc::recategorizations",
+      "desc::seconds_to_first_move",
+      "desc::seconds_to_first_play",
+      "desc::shares_figure_with",
+      "med::chosen_figure",
+      "med::correct_figure",
+      "ID",
+      "med::recording"
+    ]
+  },
+  "comments": {
+    "showCommentsOnly": false,
+    "presetLabels": [],
+    "visibleTags": []
+  }
+}
